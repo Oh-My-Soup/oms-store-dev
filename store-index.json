@@ -1,8 +1,144 @@
 {
   "schema_version": 1,
   "store_trust_root_id": "oms-store-dev",
-  "published_at_unix_secs": 1797593250,
+  "published_at_unix_secs": 1797627034,
   "targets": [
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-board",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "7d2e778a765dc81ba04c57712daec42e2f01bb7105017ef75454801cd5d84956",
+      "archive_rel_path": "artifacts/oms/tool-board/0.1.0/x86_64-unknown-linux-gnu/oms/tool-board-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-board",
+      "manifest_sha256": "5e0df43b8415e494b56b770a4e14c17d7c8f3ea2f64213564c4d040285d170fb",
+      "requested_capabilities": [
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        },
+        {
+          "cap": "fs_write",
+          "root_handle": "workspace-root",
+          "max_write_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-browser",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "7ffc57526024235aed0676726964557bf3ebefbb6ab4682444996a2817e17bbc",
+      "archive_rel_path": "artifacts/oms/tool-browser/0.1.0/x86_64-unknown-linux-gnu/oms/tool-browser-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-browser",
+      "manifest_sha256": "a8978b6f68c14b88085c626842481af89a00db73674eb75ad91e8501c00df76c",
+      "requested_capabilities": [
+        {
+          "cap": "network_connect",
+          "origin": "http://127.0.0.1:9222",
+          "protocol": "tcp",
+          "redirect_policy": {
+            "mode": "same_origin_only"
+          }
+        },
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "browser-eval"
+          ],
+          "allow_network": true
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-dap",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "058520cdc1273e37e7c6127f903cd6918d1323c97942e75432f990b58429d511",
+      "archive_rel_path": "artifacts/oms/tool-dap/0.1.0/x86_64-unknown-linux-gnu/oms/tool-dap-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-dap",
+      "manifest_sha256": "5bc1ac3b93d6d239f3012a6c8a64a4caf8b24b8fe1d82608a4e6cec4625290ba",
+      "requested_capabilities": [
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "dap-adapter",
+            "debug-control"
+          ],
+          "allow_network": false
+        },
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        },
+        {
+          "cap": "delegate",
+          "delegatable": [
+            {
+              "cap": "fs_read",
+              "root_handle": "workspace-root",
+              "constraints": {
+                "allow_list_dir": false,
+                "allow_subdirectories": false,
+                "allowed_extensions": []
+              }
+            },
+            {
+              "cap": "process_spawn",
+              "allowed_program_handles": [
+                "dap-adapter"
+              ],
+              "allow_network": false
+            }
+          ],
+          "max_depth": 1
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-desktop",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "d39eb081fdb18c6d4b897d2b84f1a719734143c965aeff0bfce225c25741116d",
+      "archive_rel_path": "artifacts/oms/tool-desktop/0.1.0/x86_64-unknown-linux-gnu/oms/tool-desktop-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-desktop",
+      "manifest_sha256": "a2b5d20e4368de66999361a5dddb96252f481bfa11812894b31d0be5249dcf32",
+      "requested_capabilities": [
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "desktop-observe",
+            "desktop-act"
+          ],
+          "allow_network": false
+        }
+      ]
+    },
     {
       "store_trust_root_id": "oms-store-dev",
       "publisher_id": "oms-dev",
@@ -25,6 +161,81 @@
             "allow_subdirectories": true,
             "allowed_extensions": []
           }
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-lsp",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "4f2b1a60613d448fa3fafb3bdb30b876b256ddc03d8f58eb492cfaf272764678",
+      "archive_rel_path": "artifacts/oms/tool-lsp/0.1.0/x86_64-unknown-linux-gnu/oms/tool-lsp-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-lsp",
+      "manifest_sha256": "9b287311d26835e666df323ac067621daa3ae4980c0934396bfd63b262c28fb2",
+      "requested_capabilities": [
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "lsp-server"
+          ],
+          "allow_network": false
+        },
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        },
+        {
+          "cap": "delegate",
+          "delegatable": [
+            {
+              "cap": "fs_read",
+              "root_handle": "workspace-root",
+              "constraints": {
+                "allow_list_dir": false,
+                "allow_subdirectories": false,
+                "allowed_extensions": []
+              }
+            }
+          ],
+          "max_depth": 1
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-re-disasm",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "16a28750252f56274cd935fd86e0b3f73ca24ccbd1ad0c13d5e8179426ed1a96",
+      "archive_rel_path": "artifacts/oms/tool-re-disasm/0.1.0/x86_64-unknown-linux-gnu/oms/tool-re-disasm-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-re-disasm",
+      "manifest_sha256": "293b2de601f3ccefce0dfff8282fc2b6fbb2b03203ee7e0ace28bf1b6cc0058c",
+      "requested_capabilities": [
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        },
+        {
+          "cap": "fs_write",
+          "root_handle": "workspace-root",
+          "max_write_bytes": 67108864
         }
       ]
     },
@@ -61,6 +272,36 @@
           "cap": "fs_write",
           "root_handle": "workspace-root",
           "max_write_bytes": 16777216
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-ssh",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "921652b7aa3324fc4f5cd932c657d7a9680206a4dea441966d9f4b43abf48479",
+      "archive_rel_path": "artifacts/oms/tool-ssh/0.1.0/x86_64-unknown-linux-gnu/oms/tool-ssh-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-ssh",
+      "manifest_sha256": "71b43dc8f7c6b17d9fa39d222a000cb9d9dc40cf8c1d6d0d8f4d3a72cde4cde4",
+      "requested_capabilities": [
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "openssh-client"
+          ],
+          "allow_network": true
+        },
+        {
+          "cap": "network_connect",
+          "origin": "tcp://ssh-target:22",
+          "protocol": "tcp",
+          "redirect_policy": {
+            "mode": "deny_all"
+          }
         }
       ]
     }
