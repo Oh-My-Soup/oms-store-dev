@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "store_trust_root_id": "oms-store-dev",
-  "published_at_unix_secs": 1797585694,
+  "published_at_unix_secs": 1797593250,
   "targets": [
     {
       "store_trust_root_id": "oms-store-dev",
@@ -25,6 +25,42 @@
             "allow_subdirectories": true,
             "allowed_extensions": []
           }
+        }
+      ]
+    },
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-shell",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "869381e1fcbd538fe47e80fd25ca6c7233938b5cac4d092874e3f3a89268f847",
+      "archive_rel_path": "artifacts/oms/tool-shell/0.1.0/x86_64-unknown-linux-gnu/oms/tool-shell-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-shell",
+      "manifest_sha256": "3d06712d6509305e55fc3d50b0d3293c6f00533e6c6fdd6d217abb3078f6244b",
+      "requested_capabilities": [
+        {
+          "cap": "process_spawn",
+          "allowed_program_handles": [
+            "posix-shell"
+          ],
+          "allow_network": false
+        },
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        },
+        {
+          "cap": "fs_write",
+          "root_handle": "workspace-root",
+          "max_write_bytes": 16777216
         }
       ]
     }
