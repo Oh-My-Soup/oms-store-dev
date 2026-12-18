@@ -1,0 +1,5 @@
+# Never commit Ed25519 secret signing keys to git!
+keys/*.secret
+keys/*.sec
+keys/*.key
+*.pem

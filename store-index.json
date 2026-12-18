@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "store_trust_root_id": "oms-store-dev",
+  "published_at_unix_secs": 1797585694,
+  "targets": [
+    {
+      "store_trust_root_id": "oms-store-dev",
+      "publisher_id": "oms-dev",
+      "module_id": "oms/tool-files",
+      "version": "0.1.0",
+      "target_triple": "x86_64-unknown-linux-gnu",
+      "transport": "native_rpc_stdio",
+      "trust_class": "confined_native",
+      "artifact_digest": "01c2e05a7de94a05dd5f1ce75dc29489fb7704140e04dcd5ce6a5e28d90b4edd",
+      "archive_rel_path": "artifacts/oms/tool-files/0.1.0/x86_64-unknown-linux-gnu/oms/tool-files-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+      "entrypoint_rel_path": "bin/oms-tool-files",
+      "manifest_sha256": "795d1fe7170431ae5bf5ca16b284f85da3ecf9bb6723ef7b519cf749581fd2f6",
+      "requested_capabilities": [
+        {
+          "cap": "fs_read",
+          "root_handle": "workspace-root",
+          "constraints": {
+            "max_read_bytes": 524288,
+            "allow_list_dir": true,
+            "allow_subdirectories": true,
+            "allowed_extensions": []
+          }
+        }
+      ]
+    }
+  ]
+}
