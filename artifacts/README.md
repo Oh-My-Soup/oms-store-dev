@@ -1,15 +1,11 @@
-# Packaged Module Artifacts (`artifacts/`)
+# Artifacts
 
-Immutable `.tar.gz` bundles produced by `oms_store::package_module_tar_gz` and placed via
-`oms_store::write_packaged_artifact_to_store` follow the deterministic layout:
+Module archives listed in [store-index.json](../store-index.json). `oms-next store publish-dev` writes them here. Do not edit them by hand: a changed archive no longer matches its signed SHA-256 digest and will not install.
+
+Module IDs contain a slash, so `oms/tool-files` is stored as:
 
 ```text
-artifacts/<module_id>/<version>/<target_triple>/<module_id>-<version>-<target_triple>.tar.gz
+artifacts/oms/tool-files/0.1.0/x86_64-unknown-linux-gnu/oms/tool-files-0.1.0-x86_64-unknown-linux-gnu.tar.gz
 ```
 
-Every `.tar.gz` archive MUST satisfy `oms-platform-fs-safe::extract_tar_gz_confined`:
-- Regular files and directories only (zero symlinks, hardlinks, FIFOs, or device nodes).
-- Strictly relative paths (zero `..`, absolute roots, backslashes, or case-fold collisions).
-- Zero reserved OMS/VCS metadata filenames (`.git`, `.oms-meta`, `.oms-grants`, etc.).
-- Contains `oms-module.toml` (`0o600`) matching `SignedTargetEntry.manifest_sha256` and
-  the declared executable entrypoint binary (`0o700`).
+Each archive holds `oms-module.toml` and the module binary under `bin/`. The installer rejects archives that contain links, device files, absolute paths, `..` or reserved names such as `.git`.
