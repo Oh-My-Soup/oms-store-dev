@@ -59,7 +59,7 @@ oms-next store verify oms/tool-files --context "project:$PROJECT"
 oms-next store profile --context "project:$PROJECT"
 ```
 
-`oms-next` loads the module the next time you start it in that project. It replaces a built-in tool of the same name.
+`oms-next` loads the module the next time you start it in that project. A module cannot replace a built-in tool: if one of its tools has the name of a built-in tool, `oms-next` skips the module and says so. To use the module, leave the built-in tool out with `--tools`, or use a build without it.
 
 The default context is `user`, which only applies when you start `oms-next` in your home directory. Data goes to `$XDG_DATA_HOME/oms-next` or `~/.local/share/oms-next`, on Windows to `%LOCALAPPDATA%\oms-next`. To change that, pass the same `--data-dir` to every command, including `oms-next run` and `oms-next tui`.
 
